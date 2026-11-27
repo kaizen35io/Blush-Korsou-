@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Blush Korsou ♡ Beauty · Fashion · Self-care</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Inter:wght@300;400;500;600&family=Parisienne&family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============ THEME TOKENS ============ */
+
+         :root {
+            /* --- PINK (default / dark-pink) theme --- */
+            --bg: #f6c4c3;
+            --bg-deep: #e9adac;
+            --bg-soft: #f8d6d5;
+            --bg-tint: #fbe4e3;
+            --surface: #fff5f4;
+            --surface-2: #fde8e7;
+            --ink: #4a2626;
+            --ink-soft: #8a5a58;
+            --ink-faint: #b98a88;
+            --line: #e9adac;
+            --line-soft: #f3cfce;
+            --accent: #d97a78;
+            --accent-deep: #c25654;
+            --on-accent: #fff;
+            --white: #fffdfc;
+            --shadow: rgba(74, 38, 38, .14);
+
+            /* --- FONTS --- */
+            --serif: "Bodoni Moda", "Georgia", serif;
+            --sans: "Inter", "Helvetica Neue", sans-serif;
+            --script: "Parisienne", cursive;
+            --hand: "Caveat", cursive;
+        }
+        /* --- LIGHT theme --- */
+
+        [data-theme="light"] {
+            --bg: #fff8f7;
+            --bg-deep: #fbe4e3;
+            --bg-soft: #fdeeee;
+            --bg-tint: #fff5f4;
+            --surface: #ffffff;
+            --surface-2: #fdf1f0;
+            --ink: #3b2a2a;
+            --ink-soft: #8a6f6e;
+            --ink-faint: #b39492;
+            --line: #f0d6d5;
+            --line-soft: #f7e3e2;
+            --accent: #e9adac;
+            --accent-deep: #d97a78;
+            --on-accent: #4a2626;
+            --white: #fffdfc;
+            --shadow: rgba(74, 38, 38, .08);
+        }
+
+        [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+        [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+        .theme-toggle .icon-sun { display: none; }
+        .theme-toggle .icon-moon { display: block; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--sans);
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--ink);
+            background: radial-gradient(1200px 600px at 10% -10%, var(--bg-soft) 0%, transparent 60%), radial-gradient(900px 500px at 110% 10%, var(--bg-tint) 0%, transparent 55%), var(--bg);
+            background-attachment: fixed;
+            transition: background .4s ease, color .3s ease;
+            min-height: 100vh;
+        }
+
+        img {
+            display: block;
+            max-width: 100%
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font-family: inherit;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            color: inherit
+        }
+
+         :focus-visible {
+            outline: 2.5px solid var(--accent-deep);
+            outline-offset: 3px;
+            border-radius: 8px
+        }
+        /* ============ HEADER ============ */
+
+        .topbar {
+            background: var(--accent);
+            color: var(--on-accent);
+            text-align: center;
+            font-size: .72rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            font-weight: 600;
+            padding: 9px 16px;
+        }
+
+        .hd {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: color-mix(in srgb, var(--bg) 82%, transparent);
+            backdrop-filter: blur(16px);
+            border-bottom: 1.5px solid var(--line);
+        }
+
+        .hd-in {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 18px
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: .01em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo em {
+            font-style: italic;
+            color: var(--accent-deep)
+        }
+
+        .logo .bow {
+            font-size: 1.1rem;
+            transform: translateY(-2px)
+        }
+
+        .nav {
+            display: flex;
+            gap: 26px;
+            margin-left: auto;
+            font-size: .76rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .nav a {
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: .2s;
+            color: var(--ink-soft)
+        }
+
+        .nav a:hover {
+            color: var(--ink)
+        }
+
+        .nav a.on {
+            color: var(--ink);
+            border-color: var(--accent-deep)
+        }
+
+        .hd-right {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .lang {
+            display: flex;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 40px;
+            padding: 3px;
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+        }
+
+        .lang button {
+            padding: 5px 11px;
+            border-radius: 30px;
+            color: var(--ink-soft);
+            transition: .2s
+        }
+
+        .lang button.on {
+            background: var(--accent);
+            color: var(--on-accent)
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--line);
+            background: var(--surface);
+            display: grid;
+            place-items: center;
+            transition: .2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent);
+            color: var(--on-accent);
+            border-color: var(--accent)
+        }
+
+        .theme-toggle svg {
+            width: 18px;
+            height: 18px
+        }
+
+        .bag-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--ink);
+            color: var(--white);
+            border-radius: 40px;
+            padding: 9px 18px;
+            font-size: .76rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: .22s;
+        }
+
+        .bag-btn:hover {
+            background: var(--accent-deep);
+            color: var(--white);
+            transform: translateY(-1px)
+        }
+
+        .bag-btn .b {
+            background: var(--accent);
+            color: var(--on-accent);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: .7rem;
+            font-weight: 600;
+        }
+
+        .menu-btn {
+            display: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--line);
+            background: var(--surface);
+            place-items: center;
+            font-size: 1.1rem
+        }
+        /* ============ SEARCH BAR ============ */
+
+        .search-wrap {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 40px;
+            padding: 6px 14px;
+            gap: 8px;
+            transition: .22s;
+            max-width: 220px;
+        }
+
+        .search-wrap:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+        }
+
+        .search-wrap svg {
+            width: 16px;
+            height: 16px;
+            color: var(--ink-soft);
+            flex-shrink: 0;
+        }
+
+        .search-wrap input {
+            border: none;
+            background: transparent;
+            font-family: var(--sans);
+            font-size: .8rem;
+            color: var(--ink);
+            outline: none;
+            width: 100%;
+            padding: 4px 0;
+        }
+
+        .search-wrap input::placeholder {
+            color: var(--ink-faint);
+            font-weight: 400;
+        }
+        /* ============ PAGE SYSTEM ============ */
+
+        .page {
+            display: none;
+            animation: fade .4s ease
+        }
+
+        .page.on {
+            display: block
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px) }
+            to { opacity: 1; transform: none }
+        }
+        /* ============ HOME — HERO ============ */
+
+        .hero {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 64px 22px 40px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .hero-copy .script {
+            font-family: var(--script);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: var(--accent-deep);
+            display: block;
+            margin-bottom: 10px;
+            transform: rotate(-3deg);
+        }
+
+        .hero .kick {
+            font-size: .72rem;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: var(--accent-deep);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+            line-height: 1;
+            letter-spacing: -.01em;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent-deep)
+        }
+
+        .hero p.lede {
+            margin: 22px 0 30px;
+            color: var(--ink-soft);
+            max-width: 44ch;
+            font-size: 1.02rem
+        }
+
+        .hero .row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--ink);
+            color: var(--white);
+            border-radius: 40px;
+            padding: 14px 30px;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            transition: .22s;
+            box-shadow: 0 6px 0 var(--accent-deep);
+        }
+
+        .btn:hover {
+            background: var(--accent-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 var(--ink)
+        }
+
+        .btn-line {
+            display: inline-block;
+            border-bottom: 1.5px solid var(--ink);
+            padding-bottom: 4px;
+            font-size: .78rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-line:hover {
+            color: var(--accent-deep);
+            border-color: var(--accent-deep)
+        }
+
+        .hero-art {
+            position: relative
+        }
+
+        .hero-art .frame {
+            border-radius: 240px 240px 24px 24px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: var(--bg-soft);
+            box-shadow: 0 30px 80px -30px var(--shadow);
+            position: relative;
+            border: 2px solid var(--line);
+        }
+
+        .hero-art .frame::after {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(255, 255, 255, .55);
+            border-radius: 220px 220px 16px 16px;
+            pointer-events: none;
+        }
+
+        .hero-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .float {
+            position: absolute;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 40px;
+            padding: 9px 18px;
+            font-family: var(--serif);
+            font-size: 1rem;
+            box-shadow: 0 12px 30px var(--shadow);
+        }
+
+        .float.a { top: 22px; left: -10px; transform: rotate(-6deg) }
+        .float.b { bottom: 26px; right: -10px; transform: rotate(4deg); font-family: var(--hand); color: var(--accent-deep); font-size: 1.5rem; font-weight: 600 }
+        .float.c { top: 38%; right: -22px; transform: rotate(8deg); font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px }
+
+        /* ============ INSPIRATION BANNER (NEW) ============ */
+        .editorial-banner {
+            background: #000;
+            color: #fff;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            font-family: var(--serif);
+        }
+        .editorial-banner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            z-index: 0;
+        }
+        .editorial-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .editorial-content h2 {
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
+            font-weight: 400;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: #000;
+        }
+        .editorial-item {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .editorial-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        .editorial-item:hover img {
+            transform: scale(1.05);
+        }
+        .editorial-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .editorial-label {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+        }
+        .editorial-label h3 {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            font-weight: 400;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .editorial-label p {
+            font-family: var(--hand);
+            font-size: 1.2rem;
+            color: #e9adac;
+        }
+
+        /* ============ MARQUEE ============ */
+        .marquee {
+            background: var(--accent);
+            color: var(--on-accent);
+            overflow: hidden;
+            padding: 12px 0;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: .76rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            border-block: 1.5px solid var(--accent-deep);
+            margin-top: 8px;
+        }
+
+        .marquee span {
+            display: inline-block;
+            animation: scroll 26s linear infinite;
+            padding-right: 28px
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0) }
+            100% { transform: translateX(-50%) }
+        }
+
+        /* ============ SECTION HEAD ============ */
+        section {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 70px 22px
+        }
+
+        .head {
+            text-align: center;
+            margin-bottom: 44px
+        }
+
+        .head .kick {
+            font-size: .7rem;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: var(--accent-deep);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .head h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            line-height: 1.1
+        }
+
+        .head h2 em {
+            font-style: italic;
+            color: var(--accent-deep)
+        }
+
+        .head p {
+            color: var(--ink-soft);
+            margin-top: 12px;
+            max-width: 52ch;
+            margin-inline: auto
+        }
+
+        /* ============ HOME PRODUCT GRID ============ */
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px
+        }
+
+        .hc {
+            position: relative;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+            transition: .3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hc:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 22px 44px -24px var(--shadow)
+        }
+
+        .hc .thumb {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: var(--bg-soft)
+        }
+
+        .hc .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s
+        }
+
+        .hc:hover .thumb img {
+            transform: scale(1.06)
+        }
+
+        .hc .tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent);
+            color: var(--on-accent);
+            font-size: .6rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        .hc .info {
+            padding: 16px 18px 18px
+        }
+
+        .hc .cat {
+            font-size: .62rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            font-weight: 600;
+            margin-bottom: 3px
+        }
+
+        .hc h4 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 1.25rem;
+            line-height: 1.15;
+            margin-bottom: 6px
+        }
+
+        .hc .p {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            color: var(--accent-deep);
+            font-weight: 400
+        }
+
+        /* ============ SHOP ============ */
+        .shop-top {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 56px 22px 20px;
+            text-align: center
+        }
+
+        .shop-top h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            line-height: 1.05
+        }
+
+        .shop-top h1 em {
+            font-style: italic;
+            color: var(--accent-deep)
+        }
+
+        .shop-top p {
+            color: var(--ink-soft);
+            margin-top: 12px;
+            max-width: 52ch;
+            margin-inline: auto
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin: 32px 0 44px
+        }
+
+        .filters button {
+            padding: 10px 22px;
+            border: 1.5px solid var(--line);
+            border-radius: 40px;
+            background: var(--surface);
+            font-size: .74rem;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            transition: .22s;
+        }
+
+        .filters button:hover {
+            border-color: var(--accent);
+            color: var(--ink)
+        }
+
+        .filters button.on {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent)
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 34px 26px
+        }
+
+        /* ============ PRODUCT CARD (shared) ============ */
+        .card {
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: .28s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 24px 50px -28px var(--shadow)
+        }
+
+        .card .thumb {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: var(--bg-soft)
+        }
+
+        .card .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s
+        }
+
+        .card:hover .thumb img {
+            transform: scale(1.06)
+        }
+
+        .card .tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent);
+            color: var(--on-accent);
+            font-size: .6rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        .card .wish {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
+            color: var(--ink-soft);
+            transition: .2s;
+            z-index: 2;
+        }
+
+        .card .wish:hover {
+            border-color: var(--accent);
+            color: var(--accent-deep);
+            transform: scale(1.08)
+        }
+
+        .card .wish.on {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent)
+        }
+
+        .card .cb {
+            padding: 16px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .card .cat {
+            font-size: .62rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            font-weight: 600;
+            margin-bottom: 4px
+        }
+
+        .card h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 1.32rem;
+            line-height: 1.15;
+            margin-bottom: 6px
+        }
+
+        .card .desc {
+            font-size: .84rem;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+            min-height: 2.4em
+        }
+
+        .card .foot {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .card .price {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            font-weight: 400
+        }
+
+        .card .price s {
+            font-family: var(--sans);
+            font-size: .78rem;
+            color: var(--ink-soft);
+            margin-left: 6px;
+            font-weight: 400
+        }
+
+        .card .add {
+            background: var(--ink);
+            color: var(--white);
+            border-radius: 30px;
+            padding: 9px 16px;
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            transition: .22s;
+        }
+
+        .card .add:hover {
+            background: var(--accent-deep);
+            transform: translateY(-1px)
+        }
+
+        /* ============ COLOUR SWATCHES ============ */
+        .swatches {
+            display: flex;
+            gap: 6px;
+            margin: 10px 0 4px;
+            flex-wrap: wrap;
+        }
+
+        .swatches .sw {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--line);
+            cursor: pointer;
+            transition: .2s;
+            position: relative;
+        }
+
+        .swatches .sw:hover {
+            transform: scale(1.15);
+            border-color: var(--accent-deep);
+        }
+
+        .swatches .sw.on {
+            border-color: var(--accent-deep);
+            box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent-deep);
+        }
+
+        .swatches .sw::after {
+            content: attr(title);
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: var(--white);
+            font-size: .6rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s;
+            font-family: var(--sans);
+            font-weight: 500;
+            letter-spacing: .04em;
+        }
+
+        .swatches .sw:hover::after {
+            opacity: 1;
+        }
+
+        /* ============ FEATURE BAND ============ */
+        .feature {
+            background: var(--accent);
+            color: var(--on-accent);
+            border-radius: 32px;
+            padding: 64px 32px;
+            text-align: center;
+            margin: 0 22px;
+            position: relative;
+            overflow: hidden;
+            border: 1.5px solid var(--accent-deep);
+        }
+
+        .feature::before {
+            content: "♡ ♡ ♡";
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.4rem;
+            letter-spacing: .6em;
+            opacity: .45;
+        }
+
+        .feature .script {
+            font-family: var(--script);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .feature h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            max-width: 22ch;
+            margin: 0 auto 22px;
+            line-height: 1.15;
+        }
+
+        .feature .btn {
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 6px 0 var(--ink)
+        }
+
+        .feature .btn:hover {
+            background: var(--ink);
+            color: var(--white);
+            box-shadow: 0 8px 0 var(--ink)
+        }
+
+        /* ============ ABOUT / MOSAIC ============ */
+        .mosaic {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 50px;
+            align-items: center
+        }
+
+        .mosaic-img {
+            border-radius: 4px 4px 200px 200px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: var(--bg-soft);
+            border: 1.5px solid var(--line)
+        }
+
+        .mosaic-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .mosaic-copy h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            margin-bottom: 18px
+        }
+
+        .mosaic-copy h2 em {
+            font-style: italic;
+            color: var(--accent-deep)
+        }
+
+        .mosaic-copy p {
+            color: var(--ink-soft);
+            margin-bottom: 16px;
+            max-width: 52ch;
+            font-size: .98rem
+        }
+
+        .values {
+            list-style: none;
+            margin: 22px 0;
+            display: grid;
+            gap: 12px
+        }
+
+        .values li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: .94rem;
+            color: var(--ink)
+        }
+
+        .values li::before {
+            content: "♡";
+            color: var(--accent-deep);
+            font-size: 1.15rem;
+            line-height: 1.25;
+            font-weight: 600
+        }
+
+        /* ============ STORY PAGE ============ */
+        .story {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 70px 22px 0;
+            text-align: center
+        }
+
+        .story .script {
+            font-family: var(--script);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--accent-deep);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .story h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            line-height: 1.05
+        }
+
+        .story h1 em {
+            font-style: italic;
+            color: var(--accent-deep)
+        }
+
+        .story p.lede {
+            color: var(--ink-soft);
+            margin: 24px auto 0;
+            max-width: 56ch;
+            font-size: 1.02rem
+        }
+
+        .story-images {
+            max-width: 1240px;
+            margin: 50px auto 0;
+            padding: 0 22px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .si {
+            aspect-ratio: 3/4;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--bg-soft);
+            border: 1.5px solid var(--line)
+        }
+
+        .si img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .si:nth-child(2) {
+            margin-top: 36px
+        }
+
+        .story-values {
+            max-width: 840px;
+            margin: 60px auto 0;
+            padding: 0 22px;
+            display: grid;
+            gap: 0
+        }
+
+        .sv {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            gap: 20px;
+            padding: 26px 0;
+            border-top: 1.5px solid var(--line)
+        }
+
+        .sv:last-child {
+            border-bottom: 1.5px solid var(--line)
+        }
+
+        .sv .num {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.6rem;
+            color: var(--accent-deep);
+            line-height: 1.2;
+        }
+
+        .sv h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 1.5rem;
+            margin-bottom: 6px
+        }
+
+        .sv p {
+            color: var(--ink-soft);
+            font-size: .94rem
+        }
+
+        /* ============ FAQ SECTION ============ */
+        .faq-section {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 70px 22px 0;
+        }
+
+        .faq-section .section-header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .faq-section .section-title {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .faq-section .title-underline {
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            margin: 16px auto 0;
+            border-radius: 4px;
+            opacity: .8;
+        }
+
+        .faq-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: .28s;
+            cursor: pointer;
+        }
+
+        .faq-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px -12px var(--shadow);
+        }
+
+        .faq-item.open {
+            border-color: var(--accent);
+            box-shadow: 0 12px 32px -16px var(--shadow);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            font-weight: 500;
+            font-size: .96rem;
+            color: var(--ink);
+            transition: .2s;
+            gap: 16px;
+            user-select: none;
+        }
+
+        .faq-question i {
+            font-style: normal;
+            font-size: 1rem;
+            transition: .3s;
+            color: var(--accent-deep);
+            flex-shrink: 0;
+            width: 24px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+            color: var(--accent-deep);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .35s ease, padding .35s ease;
+            padding: 0 24px;
+            color: var(--ink-soft);
+            font-size: .92rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding: 0 24px 20px;
+        }
+
+        /* ============ PERKS / STRIP ============ */
+        .perks {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 44px
+        }
+
+        .perk {
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 22px;
+            padding: 22px 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            transition: .22s;
+        }
+
+        .perk:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px)
+        }
+
+        .perk .em {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: var(--accent);
+            color: var(--on-accent);
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+        }
+
+        .perk b {
+            display: block;
+            font-family: var(--serif);
+            font-size: 1.12rem;
+            font-weight: 400;
+            margin-bottom: 2px
+        }
+
+        .perk span {
+            font-size: .82rem;
+            color: var(--ink-soft)
+        }
+
+        /* ============ CTA BAND ============ */
+        .cta-band {
+            background: var(--accent);
+            color: var(--on-accent);
+            margin-top: 60px;
+            border-block: 1.5px solid var(--accent-deep)
+        }
+
+        .cta-in {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 56px 22px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 32px;
+            align-items: center
+        }
+
+        .cta-in .script {
+            font-family: var(--script);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            display: block;
+            margin-bottom: 6px
+        }
+
+        .cta-in h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            line-height: 1.15
+        }
+
+        .cta-in p {
+            margin-top: 10px;
+            max-width: 44ch;
+            font-size: .94rem;
+            opacity: .9
+        }
+
+        .cta-in .btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+
+        .cta-in .btn {
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 6px 0 var(--ink)
+        }
+
+        .cta-in .btn:hover {
+            background: var(--ink);
+            color: var(--white);
+            box-shadow: 0 8px 0 var(--ink)
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--ink);
+            color: #f4e7e6;
+            padding: 56px 22px 26px;
+            margin-top: 0
+        }
+
+        .fi {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 36px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12)
+        }
+
+        .fbrand {
+            font-family: var(--serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .fbrand em {
+            font-style: italic;
+            color: var(--accent)
+        }
+
+        .fbrand .bow {
+            font-size: 1rem;
+            color: var(--accent)
+        }
+
+        .fi p {
+            font-size: .86rem;
+            color: #c9a9a8;
+            max-width: 34ch;
+            margin-top: 6px
+        }
+
+        .fi h4 {
+            font-size: .7rem;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+            font-weight: 600
+        }
+
+        .fi a {
+            display: block;
+            color: #e5d2d1;
+            font-size: .88rem;
+            margin-bottom: 8px;
+            transition: .2s
+        }
+
+        .fi a:hover {
+            color: var(--accent)
+        }
+
+        .fbot {
+            max-width: 1240px;
+            margin: 22px auto 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: .74rem;
+            color: #a88988;
+            letter-spacing: .06em
+        }
+
+        /* ============ SOCIAL ICONS ============ */
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, .25);
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+            color: #e5d2d1;
+            transition: .25s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent);
+            transform: translateY(-2px);
+        }
+
+        .social-icons a svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* ============ TOAST ============ */
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(24px);
+            background: var(--ink);
+            color: var(--white);
+            padding: 12px 26px;
+            border-radius: 40px;
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .08em;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 300;
+            box-shadow: 0 10px 30px var(--shadow);
+            max-width: calc(100% - 32px);
+            text-align: center;
+        }
+
+        .toast.on {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media(max-width:1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 38px;
+                padding-top: 44px
+            }
+            .hero-art {
+                max-width: 460px;
+                margin-inline: auto;
+                width: 100%
+            }
+            .home-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .mosaic {
+                grid-template-columns: 1fr;
+                gap: 26px
+            }
+            .mosaic-img {
+                max-width: 420px;
+                margin-inline: auto;
+                width: 100%
+            }
+            .perks {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .nav {
+                display: none
+            }
+            .menu-btn {
+                display: grid
+            }
+            .story-images {
+                grid-template-columns: 1fr 1fr
+            }
+            .si:nth-child(2) {
+                margin-top: 0
+            }
+            .si:nth-child(3) {
+                display: none
+            }
+            .cta-in {
+                grid-template-columns: 1fr
+            }
+            .cta-in .btns {
+                justify-content: flex-start
+            }
+            .fi {
+                grid-template-columns: 1fr 1fr
+            }
+            .search-wrap {
+                max-width: 180px;
+            }
+            .editorial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .home-grid,
+            .shop-grid {
+                grid-template-columns: 1fr;
+                gap: 28px
+            }
+            .perks {
+                grid-template-columns: 1fr
+            }
+            .hd-in {
+                padding: 12px 14px;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            .logo {
+                font-size: 1.45rem
+            }
+            .lang button {
+                padding: 5px 9px;
+                font-size: .66rem
+            }
+            .bag-btn {
+                padding: 8px 13px;
+                font-size: .7rem
+            }
+            .bag-btn .txt {
+                display: none
+            }
+            section {
+                padding: 56px 18px
+            }
+            .hero {
+                padding: 40px 18px 28px
+            }
+            .fi {
+                grid-template-columns: 1fr
+            }
+            .feature {
+                border-radius: 24px;
+                padding: 48px 24px;
+                margin: 0 14px
+            }
+            .story-images {
+                grid-template-columns: 1fr
+            }
+            .si:nth-child(3) {
+                display: block
+            }
+            .float.c {
+                display: none
+            }
+            .search-wrap {
+                max-width: 100%;
+                flex: 1 1 100%;
+                order: 10;
+            }
+            .hd-right {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .editorial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .001ms !important;
+                transition-duration: .001ms !important
+            }
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        .logo .bow {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #E9ADAC;
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        .logo .bow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="topbar" data-en="♡ Free shipping over $50 · Handpicked in Curaçao ♡" data-es="♡ Envío gratis +$50 · Escogido en Curazao ♡" data-pap="♡ Envío gratis riba $50 · Skohí na Kòrsou ♡" data-nl="♡ Gratis verzending boven $50 · Handpicked in Curaçao ♡">
+        ♡ Free shipping over $50 · Handpicked in Curaçao ♡
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="hd">
+        <div class="hd-in">
+            <a class="logo" href="#" data-nav="home">
+                <span class="bow">
+        <img src="BK.jpeg" alt="Blush Korsou Logo">
+    </span> Blush <em>Korsou</em>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="#" data-nav="home" class="on" data-en="Home" data-es="Inicio" data-pap="Inisio" data-nl="Home">Home</a>
+                <a href="#" data-nav="shop" data-en="Shop" data-es="Tienda" data-pap="Tienda" data-nl="Shop">Shop</a>
+                <a href="#" data-nav="about" data-en="Story" data-es="Historia" data-pap="Historia" data-nl="Verhaal">Story</a>
+            </nav>
+            <div class="hd-right">
+                <div class="search-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <input type="text" id="searchInput" placeholder="Search..." data-en-placeholder="Search..." data-es-placeholder="Buscar..." data-pap-placeholder="Busca..." data-nl-placeholder="Zoeken...">
+                </div>
+                <div class="lang" role="group" aria-label="Language">
+                    <button class="on" data-lang="en">EN</button>
+                    <button data-lang="es">ES</button>
+                    <button data-lang="pap">PAP</button>
+                    <button data-lang="nl">NL</button>
+                </div>
+                <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+                <button class="bag-btn" id="bagBtn">
+        <span class="txt" data-en="Bag" data-es="Bolsa" data-pap="Saku" data-nl="Tas">Bag</span>
+        <span class="b" id="bagCount">0</span>
+      </button>
+                <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HOME ===== -->
+    <main class="page on" id="page-home">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="script">blush korsou</span>
+                <p class="kick" data-en="Beauty · Fashion · Self-care" data-es="Belleza · Moda · Autocuidado" data-pap="Beyesa · Moda · Self-care" data-nl="Beauty · Mode · Self-care">Beauty · Fashion · Self-care</p>
+                <h1 data-en='Pretty things. <em>Pretty</em> feelings.' data-es='Cosas bonitas. <em>Sentimientos</em> bonitos.' data-pap='Kosnan bunita. <em>Sentimentunan</em> bunita.' data-nl='Mooie dingen. <em>Mooie</em> gevoelens.'>Pretty things. <em>Pretty</em> feelings.</h1>
+                <p class="lede" data-en="Skincare, beauty finds and outfits that make you feel amazing — curated with love in Curaçao." data-es="Cuidado de la piel, belleza y outfits que te hacen sentir increíble — curado con amor en Curazao." data-pap="Skincare, beyesa i paña ku ta hasi bo sinti inkreíble — skohí ku amor na Kòrsou." data-nl="Skincare, beauty vondsten en outfits die je geweldig laten voelen — met liefde samengesteld in Curaçao.">Skincare, beauty finds and outfits that make you feel amazing — curated with love in Curaçao.</p>
+                <div class="row">
+                    <a href="#" class="btn" data-nav="shop" data-en="Shop the collection" data-es="Ver la colección" data-pap="Wak kolekshon" data-nl="Shop de collectie">Shop the collection</a>
+                    <a href="#" class="btn-line" data-nav="about" data-en="Our story" data-es="Nuestra historia" data-pap="Nos historia" data-nl="Ons verhaal">Our story</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div class="frame">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80" alt="Blush Korsou">
+                </div>
+                <span class="float a">new in ♡</span>
+                <span class="float b">so pretty</span>
+                <span class="float c">handpicked</span>
+            </div>
+        </section>
+
+        <!-- ===== EDITORIAL BANNER ===== -->
+        <div class="editorial-banner">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1600&q=80" alt="Editorial Background">
+            <div class="editorial-content">
+                <h2>A little romantic, a little daring,<br>entirely impossible to resist.</h2>
+            </div>
+        </div>
+
+        <div class="editorial-grid">
+            <a href="#" class="editorial-item" data-nav="shop">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80" alt="Classic Corsets">
+                <div class="editorial-label">
+                    <h3>Classic Corsets</h3>
+                    <p>Our Signature Crush</p>
+                </div>
+            </a>
+            <a href="#" class="editorial-item" data-nav="shop">
+                <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80" alt="Tops">
+                <div class="editorial-label">
+                    <h3>Tops</h3>
+                    <p>Your New Go-To</p>
+                </div>
+            </a>
+            <a href="#" class="editorial-item" data-nav="shop">
+                <img src="https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=600&q=80" alt="Trousers">
+                <div class="editorial-label">
+                    <h3>Trousers</h3>
+                    <p>Ready For Anything</p>
+                </div>
+            </a>
+            <a href="#" class="editorial-item" data-nav="shop">
+                <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80" alt="Cosy Knits">
+                <div class="editorial-label">
+                    <h3>Cosy Knits</h3>
+                    <p>Time To Layer Up</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+            <span data-en='FREE SHIPPING OVER $50 ✦ HAND-PICKED IN CURAÇAO ✦ GIFT WRAPPED ✦ CRUELTY FREE ✦ MADE WITH LOVE ✦ ' data-es='ENVÍO GRATIS +$50 ✦ ESCOGIDO EN CURAÇAO ✦ ENVUELTO PARA REGALO ✦ SIN CRUELDAD ✦ HECHO CON AMOR ✦ ' data-pap='ENVÍO GRATIS RIBA $50 ✦ SKOHÍ NA KÒRSOU ✦ ENVUELTU KU REGALO ✦ SIN KRUSELDAT ✦ HASI KU AMOR ✦ ' data-nl='GRATIS VERZENDING BOVEN $50 ✦ HANDGEPICKT IN CURAÇAO ✦ CADEAUVERPAKT ✦ CRUELTY FREE ✦ MET LIEFDE GEMAAKT ✦ '>
+      FREE SHIPPING OVER $50 ✦ HAND-PICKED IN CURAÇAO ✦ GIFT WRAPPED ✦ CRUELTY FREE ✦ MADE WITH LOVE ✦
+    </span>
+        </div>
+
+        <section>
+            <div class="head">
+                <p class="kick" data-en="This month" data-es="Este mes" data-pap="E luna aki" data-nl="Deze maand">This month</p>
+                <h2 data-en='A <em>little</em> pink hour' data-es='Una <em>pequeña</em> hora rosa' data-pap='Un <em>pokito</em> ora rosado' data-nl='Een <em>klein</em> roze uur'>A <em>little</em> pink hour</h2>
+                <p data-en="Four favourites from the collection, picked for slow mornings and soft evenings." data-es="Cuatro favoritos de la colección, elegidos para mañanas lentas y tardes suaves." data-pap="Kuater faborito di e kolekshon, skohí pa mainta lento i atardi suave." data-nl="Vier favorieten uit de collectie, gekozen voor rustige ochtenden en zachte avonden.">Four favourites from the collection, picked for slow mornings and soft evenings.</p>
+            </div>
+            <div class="home-grid" id="homeGrid"></div>
+
+            <div class="perks">
+                <div class="perk"><span class="em">🚚</span>
+                    <div><b data-en="Free shipping" data-es="Envío gratis" data-pap="Envío gratis" data-nl="Gratis verzending">Free shipping</b><span data-en="On orders over $50." data-es="En pedidos +$50." data-pap="Riba pedido +$50." data-nl="Bij bestellingen boven $50.">On orders over $50.</span></div>
+                </div>
+                <div class="perk"><span class="em">🎁</span>
+                    <div><b data-en="Gift wrapped" data-es="Con regalo" data-pap="Ku regalo" data-nl="Cadeauverpakking">Gift wrapped</b><span data-en="Always in a pink box." data-es="Siempre en caja rosa." data-pap="Semper den kaha rosado." data-nl="Altijd in een roze doos.">Always in a pink box.</span></div>
+                </div>
+                <div class="perk"><span class="em">♡</span>
+                    <div><b data-en="Handpicked" data-es="Seleccionado" data-pap="Skohí" data-nl="Handgepickt">Handpicked</b><span data-en="Every single item." data-es="Cada artículo." data-pap="Tur artículo." data-nl="Elk item.">Every single item.</span></div>
+                </div>
+                <div class="perk"><span class="em">💌</span>
+                    <div><b data-en="Say hello" data-es="Saluda" data-pap="Saluá" data-nl="Zeg hallo">Say hello</b><span>@blush.korsou</span></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="feature">
+            <span class="script">with love</span>
+            <h2 data-en="You deserve a little blush ♡" data-es="Mereces un poco de rubor ♡" data-pap="Bo meresé un poko di blush ♡" data-nl="Je verdient een beetje blush ♡">You deserve a little blush ♡</h2>
+            <a class="btn" href="https://www.instagram.com/blush.korsou/" target="_blank" rel="noopener" data-en="Follow on Instagram" data-es="Síguenos en Instagram" data-pap="Sigui nos riba Instagram" data-nl="Volg op Instagram">Follow on Instagram</a>
+        </div>
+
+        <section>
+            <div class="mosaic">
+                <div class="mosaic-img">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80" alt="Blush Korsou">
+                </div>
+                <div class="mosaic-copy">
+                    <p class="kick" style="font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent-deep);font-weight:600;margin-bottom:14px" data-en="Our story" data-es="Nuestra historia" data-pap="Nos historia" data-nl="Ons verhaal">Our story</p>
+                    <h2 data-en='Made for your <em>pink</em> hour' data-es='Hecho para tu <em>hora</em> rosa' data-pap='Hasi pa bo <em>ora</em> rosado' data-nl='Gemaakt voor jouw <em>roze</em> uur'>Made for your <em>pink</em> hour</h2>
+                    <p data-en="Blush Korsou is a small boutique for skincare, beauty bits and outfits that feel good to use and look good in a photo." data-es="Blush Korsou es una pequeña boutique de cuidado de la piel, belleza y ropa que se siente bien y se ve bien." data-pap="Blush Korsou ta un butik chikitu pa skincare, beyesa i paña ku ta sinti bon i ta mira bon." data-nl="Blush Korsou is een kleine boutique voor skincare, beauty en outfits die goed voelen en goed staan op de foto.">Blush Korsou is a small boutique for skincare, beauty bits and outfits that feel good to use and look good in a photo.</p>
+                    <ul class="values">
+                        <li data-en="Soft by design — gentle colours, kind materials." data-es="Suave por diseño — colores suaves, materiales amables." data-pap="Suave pa diseño — kolónan suave, materialnan amabel." data-nl="Zacht door design — zachte kleuren, fijne materialen.">Soft by design — gentle colours, kind materials.</li>
+                        <li data-en="Gifting first — every order can arrive wrapped." data-es="Regalo primero — cada pedido puede llegar envuelto." data-pap="Regalo promé — tur pedido por yega envueltu." data-nl="Cadeau voorop — elke bestelling kan verpakt aankomen.">Gifting first — every order can arrive wrapped.</li>
+                        <li data-en="Easy to love — return anything within 30 days." data-es="Fácil de amar — devuelve en 30 días." data-pap="Fásil di stima — debolbé den 30 dia." data-nl="Makkelijk om van te houden — retourneer binnen 30 dagen.">Easy to love — return anything within 30 days.</li>
+                    </ul>
+                    <a href="#" class="btn-line" data-nav="about" data-en="Read the story" data-es="Leer la historia" data-pap="Lesa e historia" data-nl="Lees het verhaal">Read the story</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== SHOP ===== -->
+    <main class="page" id="page-shop">
+        <div class="shop-top">
+            <h1 data-en='The <em>collection</em>' data-es='La <em>colección</em>' data-pap='E <em>kolekshon</em>' data-nl='De <em>collectie</em>'>The <em>collection</em></h1>
+            <p data-en="Pick a mood, add to bag, feel good." data-es="Elige un mood, añade a la bolsa, siéntete bien." data-pap="Skohe un mood, añadí na saku, sinti bon." data-nl="Kies een mood, voeg toe aan tas, voel je goed.">Pick a mood, add to bag, feel good.</p>
+        </div>
+        <section style="padding-top:0">
+            <div class="filters" id="filters">
+                <button class="on" data-filter="all" data-en="All" data-es="Todo" data-pap="Tur" data-nl="Alles">All</button>
+                <button data-filter="skincare" data-en="Skincare" data-es="Cuidado" data-pap="Skincare" data-nl="Skincare">Skincare</button>
+                <button data-filter="clothing" data-en="Clothing" data-es="Ropa" data-pap="Paña" data-nl="Kleding">Clothing</button>
+                <button data-filter="beauty" data-en="Beauty" data-es="Belleza" data-pap="Beyesa" data-nl="Beauty">Beauty</button>
+                <button data-filter="shoes" data-en="Shoes" data-es="Zapatos" data-pap="Sapatu" data-nl="Schoenen">Shoes</button>
+                <button data-filter="bags" data-en="Bags" data-es="Bolsos" data-pap="Saku" data-nl="Tassen">Bags</button>
+                <button data-filter="accessories" data-en="Accessories" data-es="Accesorios" data-pap="Aksesorio" data-nl="Accessoires">Accessories</button>
+            </div>
+            <div class="shop-grid" id="shopGrid"></div>
+        </section>
+    </main>
+
+    <!-- ===== ABOUT ===== -->
+    <main class="page" id="page-about">
+        <div class="story">
+            <span class="script">our story</span>
+            <h1 data-en='A little <em>blush</em> for every day' data-es='Un poco de <em>rubor</em> para cada día' data-pap='Un poko di <em>blush</em> pa tur dia' data-nl='Een beetje <em>blush</em> voor elke dag'>A little <em>blush</em> for every day</h1>
+            <p class="lede" data-en="Blush Korsou is a small, love-led boutique for skincare, beauty bits and feel-good fashion. We pick things that feel good to use, look good in a photo and make an ordinary day feel a little more special." data-es="Blush Korsou es una pequeña boutique de cuidado de la piel, belleza y moda. Elegimos cosas que se sienten bien, se ven bien en fotos y hacen un día ordinario un poco especial."
+                data-pap="Blush Korsou ta un butik chikitu pa skincare, beyesa i moda. Nos ta skohe kosnan ku ta sinti bon, ta mira bon den potret i ta hasi un dia normal un poko mas spesial." data-nl="Blush Korsou is een kleine boutique vol liefde voor skincare, beauty en feel-good mode. We kiezen dingen die goed voelen, goed staan op de foto en een gewone dag net een beetje specialer maken.">Blush Korsou is a small, love-led boutique for skincare, beauty bits and feel-good fashion. We pick things that feel good to use, look good in a photo and make an ordinary day feel a little more special.</p>
+        </div>
+        <div class="story-images">
+            <div class="si"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt=""></div>
+            <div class="si"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80" alt=""></div>
+            <div class="si"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=600&q=80" alt=""></div>
+        </div>
+        <div class="story-values">
+            <div class="sv"><span class="num">01</span>
+                <div>
+                    <h3 data-en="Soft by design" data-es="Suave por diseño" data-pap="Suave pa diseño" data-nl="Zacht door design">Soft by design</h3>
+                    <p data-en="Gentle colours, kind materials and a calm, unhurried shopping experience." data-es="Colores suaves, materiales amables y una experiencia tranquila." data-pap="Kolónan suave, materialnan amabel i un eksperiensia trankil." data-nl="Zachte kleuren, fijne materialen en een rustige, onthaaste winkelervaring.">Gentle colours, kind materials and a calm, unhurried shopping experience.</p>
+                </div>
+            </div>
+            <div class="sv"><span class="num">02</span>
+                <div>
+                    <h3 data-en="Gifting first" data-es="Regalo primero" data-pap="Regalo promé" data-nl="Cadeau voorop">Gifting first</h3>
+                    <p data-en="Every order can arrive gift wrapped in a pink box with a handwritten note." data-es="Cada pedido puede llegar envuelto en una caja rosa con nota a mano." data-pap="Tur pedido por yega envueltu den un kaha rosado ku nota skirbí na man." data-nl="Elke bestelling kan cadeauverpakt aankomen in een roze doos met handgeschreven briefje.">Every order can arrive gift wrapped in a pink box with a handwritten note.</p>
+                </div>
+            </div>
+            <div class="sv"><span class="num">03</span>
+                <div>
+                    <h3 data-en="Easy to love" data-es="Fácil de amar" data-pap="Fásil di stima" data-nl="Makkelijk om van te houden">Easy to love</h3>
+                    <p data-en="Changed your mind? Return anything within 30 days, no questions asked." data-es="¿Cambiaste de opinión? Devuelve en 30 días, sin preguntas." data-pap="Bo a kambia di opinion? Debolbé den 30 dia, sin pregunta." data-nl="Van gedachten veranderd? Retourneer binnen 30 dagen, zonder vragen.">Changed your mind? Return anything within 30 days, no questions asked.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FAQ SECTION ===== -->
+        <section class="faq-section">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Frequently Asked Questions" data-es="Preguntas frecuentes" data-pap="Preguntanan frecuente" data-nl="Veelgestelde vragen">Frequently Asked Questions</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-en="How long does shipping take?" data-es="¿Cuánto tarda el envío?" data-pap="Kon lo e envío dura?" data-nl="Hoe lang duurt de verzending?">How long does shipping take?</span>
+                        <i>+</i>
+                    </div>
+                    <div class="faq-answer" data-en="Orders within Curaçao arrive in 2-4 business days. International shipping takes 7-14 business days depending on the destination." data-es="Los pedidos dentro de Curazao llegan en 2-4 días hábiles. El envío internacional tarda de 7 a 14 días hábiles según el destino." data-pap="Pedidonan dentro di Kòrsou ta yega den 2-4 dia di trabou. Envío internashonal ta dura 7-14 dia di trabou dependiendo di e destino." data-nl="Bestellingen binnen Curaçao komen aan in 2-4 werkdagen. Internationale verzending duurt 7-14 werkdagen, afhankelijk van de bestemming.">Orders within Curaçao arrive in 2-4 business days. International shipping takes 7-14 business days depending on the destination.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-en="Can I return an item?" data-es="¿Puedo devolver un artículo?" data-pap="Mi por debolbé un artículo?" data-nl="Kan ik een artikel retourneren?">Can I return an item?</span>
+                        <i>+</i>
+                    </div>
+                    <div class="faq-answer" data-en="Yes! We accept returns within 30 days of delivery. Items must be unused and in their original packaging. Contact us on WhatsApp or email to start a return." data-es="¡Sí! Aceptamos devoluciones dentro de los 30 días posteriores a la entrega. Los artículos deben estar sin usar y en su embalaje original. Contáctanos por WhatsApp o correo para iniciar una devolución." data-pap="Sí! Nos ta aseptá debolbe den 30 dia despues di entrega. Artículonan mester ta sin usa i den nan empake original. Kontaktá nos via WhatsApp òf email pa kuminsá un debolbe." data-nl="Ja! We accepteren retouren binnen 30 dagen na levering. Artikelen moeten ongebruikt zijn en in de originele verpakking. Neem contact op via WhatsApp of e-mail om een retour te starten.">Yes! We accept returns within 30 days of delivery. Items must be unused and in their original packaging. Contact us on WhatsApp or email to start a return.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-en="Do you ship internationally?" data-es="¿Envían internacionalmente?" data-pap="Nos ta enviá internashonalmente?" data-nl="Verzenden jullie internationaal?">Do you ship internationally?</span>
+                        <i>+</i>
+                    </div>
+                    <div class="faq-answer" data-en="Absolutely! We ship worldwide from Curaçao. Shipping costs are calculated at checkout based on your location." data-es="¡Por supuesto! Enviamos a todo el mundo desde Curazao. Los costos de envío se calculan al finalizar la compra según tu ubicación." data-pap="Sigur! Nos ta enviá mundialmente for di Kòrsou. Kostunan di envío ta kalkulá na checkout basá riba bo lokashon." data-nl="Zeker! We verzenden wereldwijd vanuit Curaçao. Verzendkosten worden bij het afrekenen berekend op basis van je locatie.">Absolutely! We ship worldwide from Curaçao. Shipping costs are calculated at checkout based on your location.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-en="What payment methods do you accept?" data-es="¿Qué métodos de pago aceptan?" data-pap="Kua métodonan di pago boso ta aseptá?" data-nl="Welke betaalmethoden accepteren jullie?">What payment methods do you accept?</span>
+                        <i>+</i>
+                    </div>
+                    <div class="faq-answer" data-en="We accept major credit cards (Visa, Mastercard), PayPal, and local bank transfers in Curaçao." data-es="Aceptamos tarjetas de crédito principales (Visa, Mastercard), PayPal y transferencias bancarias locales en Curazao." data-pap="Nos ta aseptá tarjetanan di krédito prinsipal (Visa, Mastercard), PayPal, i transferensianan bankario lokal na Kòrsou." data-nl="We accepteren grote creditcards (Visa, Mastercard), PayPal en lokale bankoverschrijvingen in Curaçao.">We accept major credit cards (Visa, Mastercard), PayPal, and local bank transfers in Curaçao.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-en="Can I gift wrap my order?" data-es="¿Puedo envolver mi pedido para regalo?" data-pap="Mi por envuelvé mi pedido pa regalo?" data-nl="Kan ik mijn bestelling cadeauverpakken?">Can I gift wrap my order?</span>
+                        <i>+</i>
+                    </div>
+                    <div class="faq-answer" data-en="Every order can arrive gift wrapped in a beautiful pink box with a handwritten note — just leave a note at checkout!" data-es="Cada pedido puede llegar envuelto en una hermosa caja rosa con una nota escrita a mano — ¡solo deja una nota al finalizar la compra!" data-pap="Tur pedido por yega envueltu den un kaha rosado bunita ku un nota skirbí na man — djis laga un nota na checkout!" data-nl="Elke bestelling kan cadeauverpakt aankomen in een prachtige roze doos met handgeschreven briefje — laat gewoon een berichtje achter bij het afrekenen!">Every order can arrive gift wrapped in a beautiful pink box with a handwritten note — just leave a note at checkout!</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== CTA BAND ===== -->
+    <div class="cta-band">
+        <div class="cta-in">
+            <div>
+                <span class="script">xoxo</span>
+                <h2 data-en="Say hello on Instagram ♡" data-es="Saluda en Instagram ♡" data-pap="Saluá riba Instagram ♡" data-nl="Zeg hallo op Instagram ♡">Say hello on Instagram ♡</h2>
+                <p data-en="New drops, behind the scenes and little pink moments." data-es="Nuevos lanzamientos, detrás de escenas y momentos rosados." data-pap="Nobo drops, tras di skena i momentonan rosado." data-nl="Nieuwe drops, behind the scenes en kleine roze momenten.">New drops, behind the scenes and little pink moments.</p>
+            </div>
+            <div class="btns">
+                <a class="btn" href="https://www.instagram.com/blush.korsou/" target="_blank" rel="noopener">@blush.korsou</a>
+                <a class="btn" href="https://www.facebook.com/share/1EpSE3K2Lq/" target="_blank" rel="noopener">Facebook</a>
+                <a class="btn" href="https://wa.me/59991234567" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="fi">
+            <div>
+                <div class="fbrand"><span class="bow">🎀</span>Blush <em>Korsou</em></div>
+                <p data-en="A happy place for skincare, beauty finds and outfits that make you feel amazing." data-es="Un lugar feliz para el cuidado de la piel, belleza y moda." data-pap="Un luga alegre pa skincare, beyesa i paña ku ta hasi bo sinti bon." data-nl="Een fijne plek voor skincare, beauty vondsten en outfits die je geweldig laten voelen.">A happy place for skincare, beauty finds and outfits that make you feel amazing.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/blush.korsou/" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/share/1EpSE3K2Lq/" target="_blank" rel="noopener" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://wa.me/59991234567" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                    <a href="mailto:hello@blushkorsou.com" target="_blank" rel="noopener" aria-label="Email">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 data-en="Shop" data-es="Tienda" data-pap="Tienda" data-nl="Shop">Shop</h4>
+                <a href="#" data-nav="shop" data-en="All products" data-es="Todos" data-pap="Tur produkto" data-nl="Alle producten">All products</a>
+                <a href="#" data-nav="shop" data-en="Skincare" data-es="Cuidado" data-pap="Skincare" data-nl="Skincare">Skincare</a>
+                <a href="#" data-nav="shop" data-en="Beauty" data-es="Belleza" data-pap="Beyesa" data-nl="Beauty">Beauty</a>
+            </div>
+            <div>
+                <h4 data-en="Connect" data-es="Conectar" data-pap="Konektá" data-nl="Contact">Connect</h4>
+                <a href="https://www.instagram.com/blush.korsou/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.facebook.com/share/1EpSE3K2Lq/" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://wa.me/59991234567" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="mailto:hello@blushkorsou.com">hello@blushkorsou.com</a>
+                <a href="#" data-nav="about" data-en="About" data-es="Nosotros" data-pap="Nosotros" data-nl="Over ons">About</a>
+            </div>
+        </div>
+        <div class="fbot">
+            <span>© 2025 Blush Korsou</span>
+            <span data-en="Made with love in Curaçao" data-es="Hecho con amor en Curazao" data-pap="Hasi ku amor na Kòrsou" data-nl="Met liefde gemaakt in Curaçao">Made with love in Curaçao</span>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* ============ STATE ============ */
+        let LANG = 'en';
+        let FILTER = 'all';
+        let SEARCH = '';
+        let cart = 0;
+        let THEME = 'pink'; // 'pink' or 'light'
+        const wish = new Set();
+
+        const I18N = {
+            en: {
+                added: 'Added to bag ♡',
+                wishOn: 'Saved ♡',
+                wishOff: 'Removed',
+                add: 'Add +',
+                empty: 'Your bag is empty',
+                bag: n => `${n} item(s) in your bag`
+            },
+            es: {
+                added: 'Añadido ♡',
+                wishOn: 'Guardado ♡',
+                wishOff: 'Eliminado',
+                add: 'Añadir +',
+                empty: 'Tu bolsa está vacía',
+                bag: n => `${n} artículo(s) en tu bolsa`
+            },
+            pap: {
+                added: 'Añadí ♡',
+                wishOn: 'Wardá ♡',
+                wishOff: 'Kitá',
+                add: 'Añadí +',
+                empty: 'Bo saku ta bashí',
+                bag: n => `${n} item(nan) den bo saku`
+            },
+            nl: {
+                added: 'Toegevoegd aan tas ♡',
+                wishOn: 'Bewaard ♡',
+                wishOff: 'Verwijderd',
+                add: 'Voeg toe +',
+                empty: 'Je tas is leeg',
+                bag: n => `${n} item(s) in je tas`
+            }
+        };
+
+        const PRODUCTS = [{
+            id: 1,
+            name: { en: 'Glow Face Cream', es: 'Crema Glow', pap: 'Glo Face Cream', nl: 'Glow Face Cream' },
+            cat: 'skincare',
+            catName: { en: 'Skincare', es: 'Cuidado', pap: 'Skincare', nl: 'Skincare' },
+            price: 18, old: 24,
+            tag: { en: 'Bestseller', es: 'Top', pap: 'Top', nl: 'Bestseller' },
+            desc: { en: 'Daily hydration', es: 'Hidratación diaria', pap: 'Hidratashon diario', nl: 'Dagelijkse hydratatie' },
+            img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f6c4c3', '#e9adac', '#d97a78', '#f8d6d5'],
+            colorNames: ['Blush Pink', 'Rose', 'Coral', 'Soft Pink']
+        }, {
+            id: 2,
+            name: { en: 'Everyday Outfit', es: 'Outfit Diario', pap: 'Outfit Diario', nl: 'Everyday Outfit' },
+            cat: 'clothing',
+            catName: { en: 'Clothing', es: 'Ropa', pap: 'Paña', nl: 'Kleding' },
+            price: 35, old: 0,
+            tag: { en: 'New', es: 'Nuevo', pap: 'Nobo', nl: 'Nieuw' },
+            desc: { en: 'Feel-good fashion', es: 'Moda que se siente bien', pap: 'Moda ku ta sinti bon', nl: 'Feel-good mode' },
+            img: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f0d6d5', '#e9adac', '#c25654', '#fbe4e3'],
+            colorNames: ['Ivory', 'Rose', 'Deep Coral', 'Petal']
+        }, {
+            id: 3,
+            name: { en: 'Beauty Set', es: 'Set de Belleza', pap: 'Set di Beyesa', nl: 'Beauty Set' },
+            cat: 'beauty',
+            catName: { en: 'Beauty', es: 'Belleza', pap: 'Beyesa', nl: 'Beauty' },
+            price: 25, old: 32,
+            tag: { en: 'Gift', es: 'Regalo', pap: 'Regalo', nl: 'Cadeau' },
+            desc: { en: 'Your daily essentials', es: 'Tus esenciales diarios', pap: 'Bo esensialnan diario', nl: 'Jouw dagelijkse essentials' },
+            img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f6c4c3', '#e9adac', '#f8d6d5', '#d97a78', '#c25654'],
+            colorNames: ['Blush', 'Rose', 'Soft Pink', 'Coral', 'Deep Rose']
+        }, {
+            id: 4,
+            name: { en: 'Skin Glow Serum', es: 'Sérum Glow', pap: 'Serum Glo', nl: 'Skin Glow Serum' },
+            cat: 'skincare',
+            catName: { en: 'Skincare', es: 'Cuidado', pap: 'Skincare', nl: 'Skincare' },
+            price: 20, old: 0,
+            tag: { en: '', es: '', pap: '', nl: '' },
+            desc: { en: 'A little self-care', es: 'Un poco de autocuidado', pap: 'Un poko di self-care', nl: 'Een beetje self-care' },
+            img: 'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80',
+            colors: ['#fbe4e3', '#f8d6d5', '#e9adac'],
+            colorNames: ['Pearl', 'Soft Pink', 'Rose']
+        }, {
+            id: 5,
+            name: { en: 'Satin Scrunchie', es: 'Scrunchie Satinado', pap: 'Scrunchie Satín', nl: 'Satin Scrunchie' },
+            cat: 'accessories',
+            catName: { en: 'Accessories', es: 'Accesorios', pap: 'Aksesorio', nl: 'Accessoires' },
+            price: 12, old: 0,
+            tag: { en: '', es: '', pap: '', nl: '' },
+            desc: { en: 'Soft hair accessory', es: 'Accesorio suave', pap: 'Aksesorio suave', nl: 'Zacht haaraccessoire' },
+            img: 'https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f6c4c3', '#e9adac', '#d97a78'],
+            colorNames: ['Blush', 'Rose', 'Coral']
+        }, {
+            id: 6,
+            name: { en: 'Pink Dress', es: 'Vestido Rosa', pap: 'Bisti Rosado', nl: 'Roze Jurk' },
+            cat: 'clothing',
+            catName: { en: 'Clothing', es: 'Ropa', pap: 'Paña', nl: 'Kleding' },
+            price: 42, old: 55,
+            tag: { en: 'Sale', es: 'Oferta', pap: 'Sale', nl: 'Sale' },
+            desc: { en: 'Feel-good fashion', es: 'Moda que se siente bien', pap: 'Moda ku ta sinti bon', nl: 'Feel-good mode' },
+            img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f8d6d5', '#f6c4c3', '#e9adac', '#c25654'],
+            colorNames: ['Petal', 'Blush', 'Rose', 'Deep Coral']
+        }, {
+            id: 7,
+            name: { en: 'Lip Gloss', es: 'Gloss Labial', pap: 'Gloss di Lek', nl: 'Lip Gloss' },
+            cat: 'beauty',
+            catName: { en: 'Beauty', es: 'Belleza', pap: 'Beyesa', nl: 'Beauty' },
+            price: 14, old: 0,
+            tag: { en: '', es: '', pap: '', nl: '' },
+            desc: { en: 'Shiny and sweet', es: 'Brillante y dulce', pap: 'Brilante i dushi', nl: 'Glanzend en lief' },
+            img: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80',
+            colors: ['#fbe4e3', '#f6c4c3', '#e9adac'],
+            colorNames: ['Clear', 'Blush', 'Rose']
+        }, {
+            id: 8,
+            name: { en: 'Silk Pillow', es: 'Almohada de Seda', pap: 'Kusín di Seda', nl: 'Zijden Kussen' },
+            cat: 'skincare',
+            catName: { en: 'Skincare', es: 'Cuidado', pap: 'Skincare', nl: 'Skincare' },
+            price: 28, old: 0,
+            tag: { en: '', es: '', pap: '', nl: '' },
+            desc: { en: 'Beauty sleep', es: 'Sueño de belleza', pap: 'Sueño di beyesa', nl: 'Beauty sleep' },
+            img: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f0d6d5', '#f6c4c3', '#e9adac'],
+            colorNames: ['Ivory', 'Blush', 'Rose']
+        }, {
+            id: 9,
+            name: { en: 'Cotton Tote', es: 'Bolso de Tela', pap: 'Saku di Kato', nl: 'Katoenen Tote' },
+            cat: 'bags',
+            catName: { en: 'Bags', es: 'Bolsos', pap: 'Saku', nl: 'Tassen' },
+            price: 22, old: 0,
+            tag: { en: '', es: '', pap: '', nl: '' },
+            desc: { en: 'Carry your day', es: 'Lleva tu día', pap: 'Karga bo dia', nl: 'Draag je dag' },
+            img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f6c4c3', '#e9adac', '#c25654'],
+            colorNames: ['Blush', 'Rose', 'Coral']
+        },
+        /* --- NEW PRODUCTS FOR NEW CATEGORIES --- */
+        {
+            id: 10,
+            name: { en: 'Strappy Heels', es: 'Tacones Strappy', pap: 'Sapatunan Strappy', nl: 'Strappy Hakken' },
+            cat: 'shoes',
+            catName: { en: 'Shoes', es: 'Zapatos', pap: 'Sapatu', nl: 'Schoenen' },
+            price: 48, old: 60,
+            tag: { en: 'New', es: 'Nuevo', pap: 'Nobo', nl: 'Nieuw' },
+            desc: { en: 'Elegant evening heels', es: 'Tacones elegantes', pap: 'Sapatunan elegante', nl: 'Elegante avondhakken' },
+            img: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f8d6d5', '#c25654', '#000000'],
+            colorNames: ['Petal', 'Deep Coral', 'Black']
+        },
+        {
+            id: 11,
+            name: { en: 'Leather Shoulder Bag', es: 'Bolso de Hombro', pap: 'Saku di Skouder', nl: 'Leren Schoudertas' },
+            cat: 'bags',
+            catName: { en: 'Bags', es: 'Bolsos', pap: 'Saku', nl: 'Tassen' },
+            price: 65, old: 0,
+            tag: { en: 'Bestseller', es: 'Top', pap: 'Top', nl: 'Bestseller' },
+            desc: { en: 'Everyday luxury', es: 'Lujo diario', pap: 'Lujo diario', nl: 'Dagelijkse luxe' },
+            img: 'https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=700&q=80',
+            colors: ['#000000', '#8a5a58', '#f6c4c3'],
+            colorNames: ['Black', 'Mocha', 'Blush']
+        },
+        {
+            id: 12,
+            name: { en: 'Gold Hoop Earrings', es: 'Aretes de Aro', pap: 'Areteinan di Oro', nl: 'Gouden Oorbellen' },
+            cat: 'accessories',
+            catName: { en: 'Accessories', es: 'Accesorios', pap: 'Aksesorio', nl: 'Accessoires' },
+            price: 18, old: 0,
+            tag: { en: '', es: '', pap: '', nl: '' },
+            desc: { en: 'Classic gold hoops', es: 'Aros clásicos', pap: 'Aros klásiko', nl: 'Klassieke gouden hoepels' },
+            img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80',
+            colors: ['#FFD700', '#C0C0C0'],
+            colorNames: ['Gold', 'Silver']
+        },
+        {
+            id: 13,
+            name: { en: 'Chunky Sneakers', es: 'Zapatillas Chunky', pap: 'Sneakers Chunky', nl: 'Chunky Sneakers' },
+            cat: 'shoes',
+            catName: { en: 'Shoes', es: 'Zapatos', pap: 'Sapatu', nl: 'Schoenen' },
+            price: 55, old: 0,
+            tag: { en: '', es: '', pap: '', nl: '' },
+            desc: { en: 'Comfort meets style', es: 'Comodidad y estilo', pap: 'Komodidat i estilo', nl: 'Comfort ontmoet stijl' },
+            img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80',
+            colors: ['#ffffff', '#f6c4c3', '#000000'],
+            colorNames: ['White', 'Blush', 'Black']
+        },
+        {
+            id: 14,
+            name: { en: 'Silk Hair Clip', es: 'Pinza de Seda', pap: 'Klem di Seda', nl: 'Zijden Haarklem' },
+            cat: 'accessories',
+            catName: { en: 'Accessories', es: 'Accesorios', pap: 'Aksesorio', nl: 'Accessoires' },
+            price: 15, old: 0,
+            tag: { en: '', es: '', pap: '', nl: '' },
+            desc: { en: 'Gentle on hair', es: 'Suave con el cabello', pap: 'Suave pa e kabei', nl: 'Zacht voor het haar' },
+            img: 'https://images.unsplash.com/photo-1620300523214-79b0c36c3b86?auto=format&fit=crop&w=700&q=80',
+            colors: ['#f6c4c3', '#e9adac', '#c25654'],
+            colorNames: ['Blush', 'Rose', 'Coral']
+        }];
+
+        /* ============ HELPERS ============ */
+        const $ = s => document.querySelector(s);
+        const $$ = s => document.querySelectorAll(s);
+        const bagCount = $('#bagCount');
+        const toastEl = $('#toast');
+
+        function money(n) {
+            return '$' + n.toFixed(2)
+        }
+
+        function toast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('on');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toastEl.classList.remove('on'), 1800);
+        }
+
+        /* ============ PRODUCT RENDER ============ */
+        function cardHTML(p) {
+            const colorSwatches = p.colors.map((c, i) => `
+                <span class="sw ${i === 0 ? 'on' : ''}" style="background:${c}" title="${p.colorNames[i]}" data-color="${c}" data-name="${p.colorNames[i]}"></span>
+            `).join('');
+            return `
+    <article class="card" data-cat="${p.cat}" data-name="${p.name[LANG].toLowerCase()}">
+      <div class="thumb">
+        ${p.tag[LANG]?`<span class="tag">${p.tag[LANG]}</span>`:''}
+        <button class="wish ${wish.has(p.id)?'on':''}" data-wish="${p.id}" aria-label="Save">${wish.has(p.id)?'♥':'♡'}</button>
+        <img src="${p.img}" alt="${p.name[LANG]}" loading="lazy">
+      </div>
+      <div class="cb">
+        <p class="cat">${p.catName[LANG]}</p>
+        <h3>${p.name[LANG]}</h3>
+        <p class="desc">${p.desc[LANG]}</p>
+        <div class="swatches">
+          ${colorSwatches}
+        </div>
+        <div class="foot">
+          <span class="price">${money(p.price)}${p.old?`<s>${money(p.old)}</s>`:''}</span>
+          <button class="add" data-add="${p.id}">${I18N[LANG].add}</button>
+        </div>
+      </div>
+    </article>`;
+        }
+
+        function renderHome(){
+          const picks = PRODUCTS.slice(0,4);
+          $('#homeGrid').innerHTML = picks.map(p=>`
+            <a class="hc" href="#" data-nav="shop">
+              <div class="thumb">
+                ${p.tag[LANG]?`<span class="tag">${p.tag[LANG]}</span>`:''}
+                <img src="${p.img}" alt="${p.name[LANG]}" loading="lazy">
+              </div>
+              <div class="info">
+                <p class="cat">${p.catName[LANG]}</p>
+                <h4>${p.name[LANG]}</h4>
+                <p class="p">${money(p.price)}</p>
+              </div>
+            </a>`).join('');
+        }
+
+        function renderShop(){
+          let items = PRODUCTS.filter(p => FILTER==='all' || p.cat===FILTER);
+          if (SEARCH) {
+            items = items.filter(p => p.name[LANG].toLowerCase().includes(SEARCH.toLowerCase()));
+          }
+          $('#shopGrid').innerHTML = items.map(cardHTML).join('');
+        }
+
+        /* ============ EVENTS ============ */
+        document.addEventListener('click', e=>{
+          // add to bag
+          const add = e.target.closest('[data-add]');
+          if (add){
+            cart++; bagCount.textContent = cart;
+            toast(I18N[LANG].added);
+            return;
+          }
+          // wishlist
+          const w = e.target.closest('[data-wish]');
+          if (w){
+            const id = +w.dataset.wish;
+            if (wish.has(id)){ wish.delete(id); toast(I18N[LANG].wishOff); }
+            else { wish.add(id); toast(I18N[LANG].wishOn); }
+            renderShop();
+            return;
+          }
+          // color swatch
+          const sw = e.target.closest('.swatches .sw');
+          if (sw) {
+            const parent = sw.closest('.swatches');
+            parent.querySelectorAll('.sw').forEach(s => s.classList.remove('on'));
+            sw.classList.add('on');
+            toast('🎨 ' + sw.dataset.name);
+            return;
+          }
+          // filter
+          const f = e.target.closest('#filters button[data-filter]');
+          if (f){
+            FILTER = f.dataset.filter;
+            $$('#filters button').forEach(x=>x.classList.toggle('on',x===f));
+            renderShop();
+            return;
+          }
+          // page nav
+          const nav = e.target.closest('[data-nav]');
+          if (nav){
+            e.preventDefault();
+            const id = nav.dataset.nav;
+            $$('.page').forEach(p=>p.classList.toggle('on', p.id==='page-'+id));
+            $$('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===id));
+            window.scrollTo({top:0,behavior:'smooth'});
+            // close mobile nav if open
+            $('#nav').classList.remove('open');
+            return;
+          }
+          // bag
+          if (e.target.closest('#bagBtn')){
+            toast(cart===0 ? I18N[LANG].empty : I18N[LANG].bag(cart));
+            return;
+          }
+          // language
+          const lb = e.target.closest('.lang button[data-lang]');
+          if (lb){
+            LANG = lb.dataset.lang;
+            $$('.lang button').forEach(x=>x.classList.toggle('on', x===lb));
+            document.documentElement.lang = LANG;
+            $$('[data-en]').forEach(el=>{
+              const v = el.dataset[LANG];
+              if (v) el.innerHTML = v;
+            });
+            const searchInput = $('#searchInput');
+            searchInput.placeholder = searchInput.dataset[LANG+'Placeholder'] || searchInput.dataset.enPlaceholder || 'Search...';
+            renderHome();
+            renderShop();
+            return;
+          }
+          // faq toggle
+          const faq = e.target.closest('.faq-item');
+          if (faq) {
+            faq.classList.toggle('open');
+            return;
+          }
+        });
+
+        /* search input */
+        $('#searchInput').addEventListener('input', function() {
+            SEARCH = this.value;
+            renderShop();
+        });
+
+        /* menu button */
+        $('#menuBtn').addEventListener('click',()=>{
+          $('#nav').classList.toggle('open');
+        });
+
+        /* theme toggle */
+        function applyTheme(){
+          if (THEME==='light'){
+            document.documentElement.setAttribute('data-theme','light');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+        }
+        $('#themeBtn').addEventListener('click',()=>{
+          THEME = THEME==='pink' ? 'light' : 'pink';
+          applyTheme();
+          toast(THEME==='light' ? '☀️ Light mode' : '🎀 Pink mode');
+        });
+
+        /* ============ INIT ============ */
+        applyTheme();
+        renderHome();
+        renderShop();
+    </script>
+</body>
+
+</html>
